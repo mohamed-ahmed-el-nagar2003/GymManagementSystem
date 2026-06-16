@@ -1,4 +1,6 @@
-﻿using GymManagementSystem_New.DbContexts;
+﻿using GymManagementSystem.DAL.Reposatiorys.Classes;
+using GymManagementSystem.DAL.Reposatiorys.Interfaces;
+using GymManagementSystem_New.DbContexts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,28 +8,32 @@ namespace GymManagementSystem_New.Controllers
 {
     public class PlansController : Controller
     {
-        private readonly GymDbContext DbContext;
+        //private readonly GymDbContext DbContext;
 
-        public PlansController()
+        private readonly IPlanReposatiory planReposatiory ;
+        public PlansController(IPlanReposatiory reposatiory)
         {
-            DbContext = new GymDbContext();    
+           this.planReposatiory = reposatiory;  
         }
+
+
+
 
         // Index Action
         // Get BaseURL/Plans/Index  -> Listing All Plans
 
-        public async Task<IActionResult>  Index()
+        public async Task<IActionResult>  Index(CancellationToken ct )
         {
-           var Plans = await DbContext.Plans.ToListAsync();
+           var Plans = await planReposatiory.GetAllAsync(ct: ct);
             return View(Plans);
         }
 
         // Details Action
         // Get BaseURL/Plans/Details/1
 
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id , CancellationToken ct)
         {
-            var Plan = await DbContext.Plans.FindAsync(id);
+            var Plan = await planReposatiory.GetByIdAsync(id , ct);
             if (Plan == null) 
             {
                 return RedirectToAction(nameof(Index));

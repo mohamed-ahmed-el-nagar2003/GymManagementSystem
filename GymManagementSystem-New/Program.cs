@@ -1,3 +1,9 @@
+using GymManagementSystem.DAL.Reposatiorys.Classes;
+using GymManagementSystem.DAL.Reposatiorys.Interfaces;
+using GymManagementSystem_New.DbContexts;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
 namespace GymManagementSystem_New
 {
     public class Program
@@ -8,8 +14,13 @@ namespace GymManagementSystem_New
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddScoped<IPlanReposatiory, PlanReposatiory>();
+            builder.Services.AddDbContext<GymDbContext>(Options =>
+            {
+                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             var app = builder.Build();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

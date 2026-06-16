@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36915.13 d17.14
+VisualStudioVersion = 17.14.36915.13
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymManagementSystem-New", "GymManagementSystem-New\GymManagementSystem-New.csproj", "{8B4F22B9-782D-467C-A20B-A50075451C90}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymManagementSystem.PL", "GymManagementSystem-New\GymManagementSystem.PL.csproj", "{8B4F22B9-782D-467C-A20B-A50075451C90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymManagementSystem.DAL", "GymManagementSystem.DAL\GymManagementSystem.DAL.csproj", "{BF395392-C9CF-482F-8F4F-1B4D58088435}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymManagementSystem.BLL", "GymManagementSystem.BLL\GymManagementSystem.BLL.csproj", "{728F962A-590B-4534-B3D4-AD01ADE832AB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{8B4F22B9-782D-467C-A20B-A50075451C90}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8B4F22B9-782D-467C-A20B-A50075451C90}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8B4F22B9-782D-467C-A20B-A50075451C90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF395392-C9CF-482F-8F4F-1B4D58088435}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF395392-C9CF-482F-8F4F-1B4D58088435}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF395392-C9CF-482F-8F4F-1B4D58088435}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF395392-C9CF-482F-8F4F-1B4D58088435}.Release|Any CPU.Build.0 = Release|Any CPU
+		{728F962A-590B-4534-B3D4-AD01ADE832AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{728F962A-590B-4534-B3D4-AD01ADE832AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{728F962A-590B-4534-B3D4-AD01ADE832AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{728F962A-590B-4534-B3D4-AD01ADE832AB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
